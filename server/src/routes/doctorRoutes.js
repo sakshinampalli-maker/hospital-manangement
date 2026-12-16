@@ -1,0 +1,21 @@
+const express = require('express');
+const {
+  getDoctors,
+  createDoctor,
+  updateDoctor,
+  deleteDoctor,
+  getDepartments,
+  createDepartment,
+} = require('../controllers/doctorController');
+const { protect, authorize } = require('../middleware/auth');
+
+const router = express.Router();
+
+router.get('/', getDoctors);
+router.get('/departments', getDepartments);
+router.post('/departments', protect, authorize('admin'), createDepartment);
+router.post('/', protect, authorize('admin'), createDoctor);
+router.put('/:id', protect, authorize('admin'), updateDoctor);
+router.delete('/:id', protect, authorize('admin'), deleteDoctor);
+
+module.exports = router;

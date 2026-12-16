@@ -1,0 +1,12 @@
+{
+  "name": "arogyacare-hms-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack MERN Hospital Management System (MongoDB, Express, React, Node.js)",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "seed": "cd server && npm run seed"
+  }
+}
